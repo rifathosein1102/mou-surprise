@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b18">
+<title>For Mou — A Little Surprise ❤️</title>
+<style>
+:root{--blue:#168cff;--red:#ff285d;--ink:#070b18;--white:#f7f8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:22px 14px;display:grid;place-items:center;
+font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--white);overflow-x:hidden;
+background:radial-gradient(circle at 8% 8%,#071b38 0,transparent 30%),
+radial-gradient(circle at 92% 88%,#300817 0,transparent 29%),
+radial-gradient(circle at 50% 50%,#090d18 0,transparent 62%),
+linear-gradient(145deg,#010207,#03050b 52%,#08030a)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+background-image:linear-gradient(rgba(80,150,255,.08) 1px,transparent 1px),
+linear-gradient(90deg,rgba(80,150,255,.08) 1px,transparent 1px);
+background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent)}
+.wrap{width:min(100%,460px);position:relative;z-index:1}
+.card{position:relative;overflow:hidden;border:1px solid #294a79;border-radius:28px;
+padding:24px 19px;background:linear-gradient(145deg,rgba(5,10,20,.98),rgba(3,4,10,.99));
+box-shadow:0 0 0 1px rgba(255,255,255,.035),0 22px 65px #000d,0 0 34px #087bff2b,0 0 28px #ff17441a}
+.card:before{content:"";position:absolute;inset:-2px;border-radius:30px;padding:1px;
+background:linear-gradient(135deg,#168cff,#101b37 40%,#ff285d);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.page{display:none;position:relative;z-index:1}.page.active{display:block;animation:rise .55s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(23px,6vw,30px);line-height:1.35;margin:5px 0 9px;text-align:center}
+.sub{text-align:center;color:#a9c8f3;font-size:14px;line-height:1.7;margin:0 0 18px}
+.neon{color:#fff;text-shadow:0 0 10px #168cff,0 0 25px #168cff88}
+.pill{display:inline-block;border:1px solid #345c92;border-radius:99px;padding:6px 12px;
+font-size:11px;letter-spacing:2px;color:#9dcaff;background:#0b1930;margin:0 auto 13px}
+.center{text-align:center}
+.couple-art{display:block;width:100%;height:auto;max-height:185px;object-fit:contain;margin:8px auto 16px}
+.input-label{display:block;text-align:left;color:#b7c9e8;font-size:13px;margin:0 0 8px 3px}
+.password{width:100%;height:53px;border:1px solid #31588d;border-radius:14px;background:#050b19;
+color:white;padding:0 15px;font-size:16px;outline:none;box-shadow:inset 0 0 18px #0008}
+.password:focus{border-color:#168cff;box-shadow:0 0 0 3px #168cff25,0 0 18px #168cff44}
+.btn{border:0;border-radius:14px;padding:13px 20px;color:white;font-size:15px;font-weight:750;
+cursor:pointer;transition:.18s;box-shadow:0 6px 0 #07101f,0 12px 22px #0007}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #07101f}
+.primary{background:linear-gradient(120deg,#087bff,#3156df);width:100%;margin-top:13px}
+.red{background:linear-gradient(120deg,#ff285d,#b90d46)}
+.blue{background:linear-gradient(120deg,#087bff,#263ed0)}
+.feedback{min-height:24px;text-align:center;color:#ff9bb7;font-size:13px;margin:12px 0 0}
+.shake{animation:shake .38s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.question-icon{font-size:64px;text-align:center;margin:12px 0;filter:drop-shadow(0 0 18px #ff285d66)}
+.question{font-size:24px;text-align:center;line-height:1.6;margin:8px 0 20px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.actions .btn{min-width:120px}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.photo-frame{padding:7px;border-radius:20px;background:linear-gradient(145deg,#168cff,#10172e 48%,#ff285d);
+box-shadow:0 10px 25px #0009,0 0 20px #168cff22}
+.photo-frame img{width:100%;height:220px;object-fit:cover;display:block;border-radius:14px;background:#111}
+.photo-name{text-align:center;font-size:13px;font-weight:700;padding:8px 2px 2px;color:#fff}
+.heart{font-size:55px;text-align:center;filter:drop-shadow(0 0 15px #ff285d);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.letter{border:1px solid #294a79;border-radius:18px;padding:17px 14px;
+background:linear-gradient(135deg,#0b1b35,#180d25);text-align:center;line-height:2;color:#e6edff}
+.letter strong{color:#ff8eae}
+.sign{text-align:center;color:#8dbdff;margin:16px 0 0;font-size:13px}
+.float{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:float 5s linear forwards}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.small{font-size:11px;color:#8296b7;text-align:center;margin-top:16px;line-height:1.6}
+@media(max-width:360px){.card{padding:20px 13px}.photo-frame img{height:175px}.actions .btn{min-width:105px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="card">
+
+<section class="page active" id="page-lock">
+<div class="center"><div class="pill">✦ PRIVATE LITTLE SURPRISE ✦</div></div>
+<h1 class="neon">শুধু মৌ-এর জন্য ❤️</h1>
+<p class="sub">একটা ছোট্ট সারপ্রাইজ অপেক্ষা করছে তোমার জন্য</p>
+
+<svg class="couple-art" viewBox="0 0 340 180" role="img" aria-label="ছেলে ও মেয়ের কার্টুন">
+<defs>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#102e5a"/><stop offset="1" stop-color="#35152e"/></linearGradient>
+ <linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#168cff"/><stop offset="1" stop-color="#173b9a"/></linearGradient>
+ <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#ff6b9a"/><stop offset="1" stop-color="#a80f50"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="336" height="176" rx="22" fill="url(#panel)" stroke="#41699d"/>
+<g fill="#b9d9ff"><path d="M42 27l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M294 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<g class="boy" transform="translate(44 18)">
+ <ellipse cx="62" cy="145" rx="43" ry="7" fill="#0008"/>
+ <path d="M25 145q0-48 37-48t37 48" fill="url(#shirt)"/>
+ <circle cx="62" cy="65" r="35" fill="#d99c78"/>
+ <path d="M27 64Q22 22 60 22q40-2 39 42-14-19-29-18-22 0-43 18" fill="#171a25"/>
+ <path d="M43 65h12m15 0h12" stroke="#18243c" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="49" cy="69" r="3" fill="#17131a"/><circle cx="75" cy="69" r="3" fill="#17131a"/>
+ <path d="M54 84q8 7 16 0" fill="none" stroke="#743b42" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M37 77q5 5 10 0m30 0q5 5 10 0" fill="#ef8490" opacity=".6"/>
+</g>
+<g class="girl" transform="translate(190 18)">
+ <ellipse cx="45" cy="145" rx="43" ry="7" fill="#0008"/>
+ <path d="M8 145q0-48 37-48t37 48" fill="url(#dress)"/>
+ <path d="M9 66q-8-45 36-46 44 0 40 53v53H18V72" fill="#211522"/>
+ <circle cx="45" cy="65" r="34" fill="#e7b08c"/>
+ <path d="M11 62Q8 22 45 22q37 0 36 40-15-19-36-18-20 0-34 18" fill="#211522"/>
+ <circle cx="32" cy="68" r="3" fill="#17131a"/><circle cx="58" cy="68" r="3" fill="#17131a"/>
+ <path d="M37 83q8 7 16 0" fill="none" stroke="#914650" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M20 77q5 5 10 0m30 0q5 5 10 0" fill="#ef8490" opacity=".6"/>
+ <path d="M72 28l9-9 10 11-12 8z" fill="#ff3979"/>
+</g>
+<path d="M170 111c-22-19-34-28-23-41 8-9 18-3 23 5 5-8 15-14 23-5 11 13-1 22-23 41z" fill="#ff285d" stroke="#ffc1d4" stroke-width="2"/>
+<text x="170" y="165" text-anchor="middle" fill="#d9e8ff" font-size="10" letter-spacing="2">RIFAT ♥ MOU</text>
+</svg>
+
+<label class="input-label" for="secret">গোপন পাসওয়ার্ড লিখো</label>
+<input class="password" id="secret" type="password" placeholder="Mou I love you" autocomplete="off">
+<button class="btn primary" onclick="unlock()">Unlock My Surprise ♥</button>
+<p class="feedback" id="lock-message"></p>
+<p class="small">একটু ভালোবাসা, একটুখানি সারপ্রাইজ ✨</p>
+</section>
+
+<section class="page" id="page-question">
+<div class="center"><div class="pill">ONE LITTLE QUESTION</div></div>
+<h1 class="neon">মৌ, তোমার কাছে একটা প্রশ্ন…</h1>
+<div class="question-icon">🥺💗</div>
+<p class="question">তুমি কি আমায়<br><strong>ভালোবাসো?</strong></p>
+<div class="actions">
+<button class="btn red" onclick="answerYes()">হ্যাঁ, ভালোবাসি ❤️</button>
+<button class="btn blue" onclick="answerNo()">না 🙈</button>
+</div>
+<p class="feedback" id="answer-message"></p>
+</section>
+
+<section class="page" id="page-final">
+<div class="center"><div class="pill">A LITTLE NOTE FOR YOU</div></div>
+<h1 class="neon">তুমি আর আমি ❤️</h1>
+<p class="sub">দুটি আলাদা মানুষ, একটি সুন্দর গল্প</p>
+<div class="photo-grid">
+ <div class="photo-frame"><img src="images/rifat.jpg" alt="রিফাতের ছবি"><div class="photo-name">Rifat 🖤</div></div>
+ <div class="photo-frame"><img src="images/mou.jpg" alt="মৌ-এর ছবি"><div class="photo-name">Mou ❤️</div></div>
+</div>
+<div class="heart">❤️</div>
+<div class="letter">
+<strong>প্রিয় মৌ,</strong><br>
+তোমার সঙ্গে কাটানো ছোট ছোট মুহূর্তগুলোও আমার কাছে অনেক মূল্যবান।<br>
+তোমার হাসি, তোমার কথা আর তোমার উপস্থিতি—সবকিছুই আমার কাছে বিশেষ।<br>
+আমি চাই, আমরা একে অপরকে বুঝি, সম্মান করি এবং সবসময় ভালো মানুষ হয়ে পাশে থাকি।<br>
+<strong>তোমার প্রতিটি দিন সুন্দর হোক।</strong><br>
+অনেক অনেক ভালোবাসা। 💗
+</div>
+<p class="sign">— তোমার রিফাত, ভালোবাসা দিয়ে তৈরি এই ছোট্ট সারপ্রাইজ</p>
+</section>
+
+</div>
+</main>
+<script>
+const SECRET_PASSWORD = "Mou I love you";
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function unlock(){
+ const input=document.getElementById("secret");
+ const msg=document.getElementById("lock-message");
+ if(input.value.trim()===SECRET_PASSWORD){
+   msg.textContent="সঠিক পাসওয়ার্ড! সারপ্রাইজ খুলছে… 💗";
+   setTimeout(()=>showPage("page-question"),450);
+ }else{
+   msg.textContent="প্লিজ আগের কথা মনে করো… তোমার প্রিয় মানুষটি তোমাকে সবচেয়ে বেশি ভালোবাসে ❤️";
+   const card=document.querySelector(".card");
+   card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+   input.value="";
+   input.focus();
+ }
+}
+document.getElementById("secret").addEventListener("keydown",e=>{
+ if(e.key==="Enter") unlock();
+});
+function answerNo(){
+ const msg=document.getElementById("answer-message");
+ msg.textContent="না? এটা আমি বিশ্বাস করতে পারছি না 😭 আরেকবার ভেবে দেখো—মন থেকে হ্যাঁ বলবে? ❤️";
+ const card=document.querySelector(".card");
+ card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+}
+function answerYes(){
+ showPage("page-final");
+ for(let i=0;i<32;i++){
+  setTimeout(()=>{
+   const el=document.createElement("span");
+   el.className="float";
+   el.textContent=["❤️","💗","💖","✨","💕"][Math.floor(Math.random()*5)];
+   el.style.left=Math.random()*100+"vw";
+   el.style.fontSize=(18+Math.random()*24)+"px";
+   el.style.animationDuration=(3+Math.random()*3)+"s";
+   document.body.appendChild(el);
+   setTimeout(()=>el.remove(),6500);
+  },i*130);
+ }
+}
+</script>
+</body>
+</html>
